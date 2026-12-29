@@ -44,8 +44,8 @@ export const fr: TranslationSchema = {
   focusAppsDesc:
     'Applications mobiles, serveurs de jeu et outils communautaires pensés pour les utilisateurs.',
   qualificationsTitle: 'Langues',
-  englishLang: 'B1+ Anglais',
-  frenchLang: 'A2 Français',
+  englishLang: 'Anglais',
+  frenchLang: 'Français',
 
   projectsTitle: 'Projets',
   projectsSubtitle: 'Projets en vedette et contributions actives.',

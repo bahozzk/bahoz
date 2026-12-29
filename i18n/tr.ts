@@ -44,8 +44,8 @@ export const tr: TranslationSchema = {
   focusAppsDesc:
     'Kullanıcı odaklı mobil uygulamalar, oyun sunucuları ve yaratıcı dijital araçlar.',
   qualificationsTitle: 'Bildiğim Diller',
-  englishLang: 'B1+ İngilizce',
-  frenchLang: 'A2 Fransızca',
+  englishLang: 'İngilizce',
+  frenchLang: 'Fransızca',
 
   projectsTitle: 'Projeler',
   projectsSubtitle: 'Öne çıkan projeler ve aktif katkılar.',

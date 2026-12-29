@@ -110,20 +110,24 @@ export function DiscordStatus({ status, isLoading }: DiscordStatusProps) {
     );
   }
 
-  // Graceful compact status line when online/idle/dnd/offline with no active game or Spotify
+  // Compact single-line pill when offline or idle without active game/Spotify
   return (
-    <div className={styles.presencePill} aria-live="polite">
+    <div
+      className={`${styles.presencePill} ${styles.presencePillCompact}`}
+      aria-live="polite"
+    >
       <span
         className={styles.presenceDotInline}
         data-status={state}
         aria-hidden="true"
       />
-      <div className={styles.presenceText}>
-        <span className={styles.presenceLabel}>Discord</span>
-        <span className={styles.presenceValue}>
-          {isLoading ? '…' : state === 'offline' ? t.discordOfflineLabel : statusLabel}
-        </span>
-      </div>
+      <span className={styles.presenceCompactText}>
+        {isLoading
+          ? '…'
+          : state === 'offline'
+          ? t.discordOfflineLabel
+          : `Discord · ${statusLabel}`}
+      </span>
     </div>
   );
 }

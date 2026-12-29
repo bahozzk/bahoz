@@ -13,7 +13,7 @@ export const en: TranslationSchema = {
   hideContacts: 'Hide Details',
   heroRole: 'Vibe Coder & Digital Enthusiast',
   heroBio:
-    'Crafting modern web experiences, applications, and creative digital solutions with a clean technology stack.',
+    'Crafting modern web experiences, apps, and creative digital solutions with a clean stack.',
   emailLabel: 'Email',
   socialsLabel: 'Socials',
   languageLabel: 'Language',
@@ -44,8 +44,8 @@ export const en: TranslationSchema = {
   focusAppsDesc:
     'Mobile apps, game servers, and experimental community tools shaped around real users.',
   qualificationsTitle: 'Languages',
-  englishLang: 'B1+ English',
-  frenchLang: 'A2 French',
+  englishLang: 'English',
+  frenchLang: 'French',
 
   projectsTitle: 'Projects',
   projectsSubtitle: 'Featured projects and active contributions.',
