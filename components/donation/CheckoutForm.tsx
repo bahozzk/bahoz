@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   LinkAuthenticationElement,
   PaymentElement,
@@ -23,6 +23,24 @@ export function CheckoutForm({ amountEur, onSuccess }: CheckoutFormProps) {
   const [email, setEmail] = useState('');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [visiblePaymentCount, setVisiblePaymentCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    // Mobile: show only card + Apple/Google Pay (rest under "Plus"); Desktop: keep 5
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    setVisiblePaymentCount(isDesktop ? 5 : 2);
+  }, []);
+
+  const paymentElementOptions = useMemo(
+    () => ({
+      layout: {
+        type: 'accordion' as const,
+        visibleAccordionItemsCount: visiblePaymentCount ?? 2,
+      },
+      paymentMethodOrder: ['card', 'apple_pay', 'google_pay'],
+    }),
+    [visiblePaymentCount]
+  );
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -98,7 +116,9 @@ export function CheckoutForm({ amountEur, onSuccess }: CheckoutFormProps) {
   return (
     <form onSubmit={(e) => void handleSubmit(e)} className={styles.checkoutForm}>
       <LinkAuthenticationElement onChange={(e) => setEmail(e.value.email)} />
-      <PaymentElement options={{ layout: 'accordion' }} />
+      {visiblePaymentCount !== null && (
+        <PaymentElement key={visiblePaymentCount} options={paymentElementOptions} />
+      )}
 
       {errorMessage && (
         <div className={`${styles.statusBox} ${styles.statusError}`} role="alert">
@@ -109,7 +129,7 @@ export function CheckoutForm({ amountEur, onSuccess }: CheckoutFormProps) {
 
       <button
         type="submit"
-        disabled={isProcessing || !stripe || !elements}
+        disabled={isProcessing || !stripe || !elements || visiblePaymentCount === null}
         className={`${styles.primaryBtn} ${styles.fullWidthBtn}`}
       >
         {isProcessing ? (

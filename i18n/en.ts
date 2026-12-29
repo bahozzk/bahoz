@@ -76,7 +76,7 @@ export const en: TranslationSchema = {
     'Your payment could not be completed. Please check your card details and try again.',
   stripeNetworkError:
     'Network error while connecting to the payment service. Please try again.',
-  payButton: 'Donate securely (€{amount})',
+  payButton: 'Donate (€{amount})',
   processingPayment: 'Processing securely…',
   stripeSecurityNote: '100% encrypted & processed securely by Stripe',
   paymentSuccessTitle: 'Thank you for your support!',

@@ -76,7 +76,7 @@ export const fr: TranslationSchema = {
     "Le paiement n'a pas pu être effectué. Veuillez vérifier vos informations et réessayer.",
   stripeNetworkError:
     'Erreur réseau lors de la connexion au service de paiement. Veuillez réessayer.',
-  payButton: 'Soutenir en toute sécurité ({amount} €)',
+  payButton: 'Soutenir ({amount}\u00A0€)',
   processingPayment: 'Traitement sécurisé…',
   stripeSecurityNote: 'Paiement 100 % chiffré et sécurisé par Stripe',
   paymentSuccessTitle: 'Merci pour votre soutien !',

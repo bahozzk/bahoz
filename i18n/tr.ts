@@ -76,7 +76,7 @@ export const tr: TranslationSchema = {
     'Ödemeniz tamamlanamadı. Lütfen kart bilgilerinizi kontrol edip tekrar deneyin.',
   stripeNetworkError:
     'Ödeme servisine bağlanırken ağ hatası oluştu. Lütfen tekrar deneyin.',
-  payButton: 'Güvenle destek ol ({amount} €)',
+  payButton: 'Destek ol ({amount}\u00A0€)',
   processingPayment: 'Güvenle işleniyor…',
   stripeSecurityNote: 'Stripe ile %100 şifreli ve güvenli ödeme',
   paymentSuccessTitle: 'Desteğiniz için teşekkürler!',
