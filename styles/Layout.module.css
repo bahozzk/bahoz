@@ -387,7 +387,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 @media (max-width: 767px) {
@@ -397,10 +397,79 @@
   }
 }
 
-.socialLink:hover {
-  color: var(--accent-gold);
-  border-color: var(--accent-gold-border);
+.socialLink:hover,
+.socialLink:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent-border);
   transform: translateY(-2px);
+}
+
+/* Per-platform brand hover colors */
+.socialLink[href='/github']:hover,
+.socialLink[href='/github']:focus-visible,
+.socialLink[href*='//github.com']:hover,
+.socialLink[href*='//github.com']:focus-visible {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
+}
+
+.socialLink[href='/instagram']:hover,
+.socialLink[href='/instagram']:focus-visible,
+.socialLink[href*='//instagram.com']:hover,
+.socialLink[href*='//instagram.com']:focus-visible {
+  color: #e4405f;
+  border-color: rgba(228, 64, 95, 0.55);
+  background: rgba(228, 64, 95, 0.14);
+  box-shadow: 0 0 18px rgba(228, 64, 95, 0.25);
+}
+
+/* Black X logo on crisp white surface so it stays visible on dark charcoal */
+.socialLink[href='/x']:hover,
+.socialLink[href='/x']:focus-visible,
+.socialLink[href*='//x.com']:hover,
+.socialLink[href*='//x.com']:focus-visible,
+.socialLink[href*='//twitter.com']:hover,
+.socialLink[href*='//twitter.com']:focus-visible {
+  color: #000000;
+  border-color: #ffffff;
+  background: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
+}
+
+.socialLink[href='/discord']:hover,
+.socialLink[href='/discord']:focus-visible,
+.socialLink[href*='//discord.com']:hover,
+.socialLink[href*='//discord.com']:focus-visible,
+.socialLink[href*='//discord.gg']:hover,
+.socialLink[href*='//discord.gg']:focus-visible {
+  color: #5865f2;
+  border-color: rgba(88, 101, 242, 0.55);
+  background: rgba(88, 101, 242, 0.14);
+  box-shadow: 0 0 18px rgba(88, 101, 242, 0.28);
+}
+
+.socialLink[href='/youtube']:hover,
+.socialLink[href='/youtube']:focus-visible,
+.socialLink[href*='//youtube.com']:hover,
+.socialLink[href*='//youtube.com']:focus-visible,
+.socialLink[href*='//youtu.be']:hover,
+.socialLink[href*='//youtu.be']:focus-visible {
+  color: #ff0000;
+  border-color: rgba(255, 0, 0, 0.55);
+  background: rgba(255, 0, 0, 0.14);
+  box-shadow: 0 0 18px rgba(255, 0, 0, 0.24);
+}
+
+.socialLink[href='/spotify']:hover,
+.socialLink[href='/spotify']:focus-visible,
+.socialLink[href*='//spotify.com']:hover,
+.socialLink[href*='//spotify.com']:focus-visible {
+  color: #1db954;
+  border-color: rgba(29, 185, 84, 0.55);
+  background: rgba(29, 185, 84, 0.14);
+  box-shadow: 0 0 18px rgba(29, 185, 84, 0.25);
 }
 
 /*-----------------------------------*\
@@ -413,7 +482,7 @@
   left: 0;
   right: 0;
   width: 100%;
-  background: hsla(240, 2%, 14%, 0.92);
+  background: hsla(240, 4%, 7%, 0.9);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--border-subtle);
@@ -703,7 +772,7 @@
     border-radius: 0 20px 0 18px;
     padding: 0 10px;
     box-shadow: none;
-    background: hsla(240, 2%, 15%, 0.94);
+    background: hsla(240, 4%, 8%, 0.94);
   }
 
   .navbarList {

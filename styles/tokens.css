@@ -1,32 +1,39 @@
 /*-----------------------------------*\
-  #DESIGN TOKENS (vCard Matte Dark + Gold)
-  Single source of truth for future visual customization
+  #DESIGN TOKENS (Deep Charcoal + Bright White)
+  Single source of truth for visual customization
 \*-----------------------------------*/
 
 :root {
-  /* Palette — Matte Charcoal & Gold */
-  --surface-canvas: hsl(0, 0%, 7%);          /* #121212 */
-  --surface-card: hsl(240, 2%, 12%);         /* #1e1e1f */
-  --surface-inset: hsl(240, 2%, 13%);        /* #202022 */
-  --surface-elevated: hsl(240, 1%, 17%);     /* #2b2b2c */
-  --surface-hover: hsl(240, 2%, 20%);        /* #323234 */
-  --border-subtle: hsl(0, 0%, 22%);          /* #383838 */
+  /* Palette — Deep Charcoal dominant, restrained muted grays */
+  --surface-canvas: hsl(240, 5%, 4%);          /* #09090b */
+  --surface-card: hsl(240, 4%, 7%);            /* #111113 */
+  --surface-inset: hsl(240, 4%, 5.5%);         /* #0d0d0f — recessed darker inset */
+  --surface-elevated: hsl(240, 4%, 10.5%);     /* #1a1a1d */
+  --surface-hover: hsl(240, 4%, 14%);          /* #222226 */
+  --border-subtle: hsl(240, 3%, 15%);          /* #252528 */
 
-  --text-strong: hsl(0, 0%, 100%);           /* #ffffff */
-  --text-primary: hsl(0, 0%, 98%);           /* #fafafa */
-  --text-secondary: hsl(0, 0%, 84%);         /* #d6d6d6 */
-  --text-muted: hsla(0, 0%, 84%, 0.7);       /* rgba(214,214,214,0.7) */
-  --text-dim: hsla(0, 0%, 84%, 0.5);
+  --text-strong: hsl(0, 0%, 100%);             /* #ffffff */
+  --text-primary: hsl(0, 0%, 93%);             /* #ededed */
+  --text-secondary: hsl(240, 4%, 66%);         /* #a4a4ad — restrained gray */
+  --text-muted: hsl(240, 3%, 52%);             /* #808088 — understated gray */
+  --text-dim: hsl(240, 3%, 47%);               /* #73737b */
 
-  --accent-gold: hsl(45, 100%, 72%);         /* #ffdb70 */
-  --accent-gold-soft: hsl(45, 54%, 58%);     /* #ceb15a */
-  --accent-gold-tint: hsla(45, 100%, 72%, 0.12);
-  --accent-gold-border: hsla(45, 100%, 72%, 0.35);
+  /* Bright White Accent */
+  --accent: hsl(0, 0%, 100%);                  /* #ffffff */
+  --accent-soft: hsl(0, 0%, 86%);              /* #dbdbdb */
+  --accent-tint: hsla(0, 0%, 100%, 0.08);
+  --accent-border: hsla(0, 0%, 100%, 0.28);
+
+  /* Legacy token aliases (keeps globals/legal/other modules in sync) */
+  --accent-gold: var(--accent);
+  --accent-gold-soft: var(--accent-soft);
+  --accent-gold-tint: var(--accent-tint);
+  --accent-gold-border: var(--accent-border);
 
   --status-online: #43b581;
   --status-idle: #faa61a;
   --status-dnd: #f04747;
-  --status-offline: #747f8d;
+  --status-offline: #52525b;
 
   --color-success: #4ade80;
   --color-success-bg: rgba(74, 222, 128, 0.1);
@@ -41,33 +48,33 @@
   /* Gradients */
   --bg-gradient-onyx: linear-gradient(
     to bottom right,
-    hsl(240, 1%, 25%) 3%,
-    hsl(0, 0%, 19%) 97%
+    hsl(240, 4%, 13%) 3%,
+    hsl(240, 4%, 8%) 97%
   );
   --bg-gradient-jet: linear-gradient(
     to bottom right,
-    hsla(240, 1%, 18%, 0.251) 0%,
-    hsla(240, 2%, 11%, 0) 100%
-  ), hsl(240, 2%, 13%);
+    hsla(240, 4%, 11%, 0.45) 0%,
+    hsla(240, 4%, 6%, 0) 100%
+  ), hsl(240, 4%, 6%);
   --bg-gradient-gold: linear-gradient(
     to right,
-    hsl(45, 100%, 72%),
-    hsl(35, 100%, 68%)
+    hsl(0, 0%, 100%),
+    hsl(0, 0%, 85%)
   );
   --bg-gradient-gold-glow: linear-gradient(
     to bottom right,
-    hsl(45, 100%, 71%) 0%,
-    hsla(36, 100%, 69%, 0) 50%
+    hsla(0, 0%, 100%, 0.35) 0%,
+    hsla(0, 0%, 100%, 0) 50%
   );
   --bg-gradient-gold-soft: linear-gradient(
     135deg,
-    hsla(45, 100%, 71%, 0.22) 0%,
-    hsla(35, 100%, 68%, 0) 60%
-  ), hsl(240, 2%, 13%);
+    hsla(0, 0%, 100%, 0.12) 0%,
+    hsla(0, 0%, 100%, 0) 60%
+  ), hsl(240, 4%, 6%);
   --border-gradient-onyx: linear-gradient(
     to bottom right,
-    hsl(0, 0%, 26%) 0%,
-    hsla(0, 0%, 25%, 0) 55%
+    hsl(240, 3%, 20%) 0%,
+    hsla(240, 3%, 15%, 0) 55%
   );
 
   /* Typography */
@@ -95,10 +102,10 @@
   --radius-icon: 10px;
 
   /* Shadows */
-  --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
-  --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
-  --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
-  --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.28);
+  --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.45);
+  --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.45);
+  --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.45);
+  --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.5);
 
   /* Transitions */
   --transition-fast: 0.2s ease;
@@ -124,8 +131,8 @@
 
 @media (min-width: 1024px) {
   :root {
-    --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.14);
-    --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.14);
-    --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.14);
+    --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.28);
+    --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.28);
+    --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.28);
   }
 }

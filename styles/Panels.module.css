@@ -619,19 +619,89 @@
   border-radius: var(--radius-inner);
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
   min-width: 0;
 }
 
-.contactSocialItem:hover {
-  border-color: var(--accent-gold-border);
+.contactSocialItem:hover,
+.contactSocialItem:focus-visible {
+  border-color: var(--accent-border);
   transform: translateY(-2px);
 }
 
 .contactSocialIcon {
-  color: var(--accent-gold);
+  color: var(--accent);
   display: flex;
   flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.contactSocialItem[href='/github']:hover,
+.contactSocialItem[href*='//github.com']:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.14);
+}
+.contactSocialItem[href='/github']:hover .contactSocialIcon,
+.contactSocialItem[href*='//github.com']:hover .contactSocialIcon {
+  color: #ffffff;
+}
+
+.contactSocialItem[href='/instagram']:hover,
+.contactSocialItem[href*='//instagram.com']:hover {
+  border-color: rgba(228, 64, 95, 0.55);
+  background: rgba(228, 64, 95, 0.1);
+  box-shadow: 0 0 18px rgba(228, 64, 95, 0.18);
+}
+.contactSocialItem[href='/instagram']:hover .contactSocialIcon,
+.contactSocialItem[href*='//instagram.com']:hover .contactSocialIcon {
+  color: #e4405f;
+}
+
+.contactSocialItem[href='/x']:hover,
+.contactSocialItem[href*='//x.com']:hover,
+.contactSocialItem[href*='//twitter.com']:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: #000000;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.14);
+}
+.contactSocialItem[href='/x']:hover .contactSocialIcon,
+.contactSocialItem[href*='//x.com']:hover .contactSocialIcon,
+.contactSocialItem[href*='//twitter.com']:hover .contactSocialIcon {
+  color: #ffffff;
+}
+
+.contactSocialItem[href='/discord']:hover,
+.contactSocialItem[href*='//discord.com']:hover {
+  border-color: rgba(88, 101, 242, 0.55);
+  background: rgba(88, 101, 242, 0.1);
+  box-shadow: 0 0 18px rgba(88, 101, 242, 0.2);
+}
+.contactSocialItem[href='/discord']:hover .contactSocialIcon,
+.contactSocialItem[href*='//discord.com']:hover .contactSocialIcon {
+  color: #5865f2;
+}
+
+.contactSocialItem[href='/youtube']:hover,
+.contactSocialItem[href*='//youtube.com']:hover {
+  border-color: rgba(255, 0, 0, 0.55);
+  background: rgba(255, 0, 0, 0.1);
+  box-shadow: 0 0 18px rgba(255, 0, 0, 0.18);
+}
+.contactSocialItem[href='/youtube']:hover .contactSocialIcon,
+.contactSocialItem[href*='//youtube.com']:hover .contactSocialIcon {
+  color: #ff0000;
+}
+
+.contactSocialItem[href='/spotify']:hover,
+.contactSocialItem[href*='//spotify.com']:hover {
+  border-color: rgba(29, 185, 84, 0.55);
+  background: rgba(29, 185, 84, 0.1);
+  box-shadow: 0 0 18px rgba(29, 185, 84, 0.18);
+}
+.contactSocialItem[href='/spotify']:hover .contactSocialIcon,
+.contactSocialItem[href*='//spotify.com']:hover .contactSocialIcon {
+  color: #1db954;
 }
 
 .contactSocialText {

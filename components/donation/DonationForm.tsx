@@ -46,8 +46,8 @@ export function DonationForm({ returnStatus, onResetStatus }: DonationFormProps)
       appearance: {
         theme: 'night' as const,
         variables: {
-          colorPrimary: '#ffdb70',
-          colorBackground: '#1e1e1f',
+          colorPrimary: '#ffffff',
+          colorBackground: '#111113',
           colorText: '#fafafa',
           colorDanger: '#ef4444',
           borderRadius: '12px',

@@ -22,7 +22,7 @@ export function SeoHead({ title, description, path = '' }: SeoHeadProps) {
       <meta name="author" content={profile.name} />
       <meta name="application-name" content={profile.handle} />
       <meta name="apple-mobile-web-app-title" content={profile.handle} />
-      <meta name="theme-color" content="#121212" />
+      <meta name="theme-color" content="#09090b" />
       <meta name="robots" content="index, follow" />
       <link rel="canonical" href={canonicalUrl} />
 
