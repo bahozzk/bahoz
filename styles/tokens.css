@@ -1,0 +1,131 @@
+/*-----------------------------------*\
+  #DESIGN TOKENS (vCard Matte Dark + Gold)
+  Single source of truth for future visual customization
+\*-----------------------------------*/
+
+:root {
+  /* Palette — Matte Charcoal & Gold */
+  --surface-canvas: hsl(0, 0%, 7%);          /* #121212 */
+  --surface-card: hsl(240, 2%, 12%);         /* #1e1e1f */
+  --surface-inset: hsl(240, 2%, 13%);        /* #202022 */
+  --surface-elevated: hsl(240, 1%, 17%);     /* #2b2b2c */
+  --surface-hover: hsl(240, 2%, 20%);        /* #323234 */
+  --border-subtle: hsl(0, 0%, 22%);          /* #383838 */
+
+  --text-strong: hsl(0, 0%, 100%);           /* #ffffff */
+  --text-primary: hsl(0, 0%, 98%);           /* #fafafa */
+  --text-secondary: hsl(0, 0%, 84%);         /* #d6d6d6 */
+  --text-muted: hsla(0, 0%, 84%, 0.7);       /* rgba(214,214,214,0.7) */
+  --text-dim: hsla(0, 0%, 84%, 0.5);
+
+  --accent-gold: hsl(45, 100%, 72%);         /* #ffdb70 */
+  --accent-gold-soft: hsl(45, 54%, 58%);     /* #ceb15a */
+  --accent-gold-tint: hsla(45, 100%, 72%, 0.12);
+  --accent-gold-border: hsla(45, 100%, 72%, 0.35);
+
+  --status-online: #43b581;
+  --status-idle: #faa61a;
+  --status-dnd: #f04747;
+  --status-offline: #747f8d;
+
+  --color-success: #4ade80;
+  --color-success-bg: rgba(74, 222, 128, 0.1);
+  --color-success-border: rgba(74, 222, 128, 0.3);
+  --color-error: hsl(0, 72%, 65%);
+  --color-error-bg: rgba(239, 68, 68, 0.12);
+  --color-error-border: rgba(239, 68, 68, 0.35);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.1);
+  --color-warning-border: rgba(251, 191, 36, 0.3);
+
+  /* Gradients */
+  --bg-gradient-onyx: linear-gradient(
+    to bottom right,
+    hsl(240, 1%, 25%) 3%,
+    hsl(0, 0%, 19%) 97%
+  );
+  --bg-gradient-jet: linear-gradient(
+    to bottom right,
+    hsla(240, 1%, 18%, 0.251) 0%,
+    hsla(240, 2%, 11%, 0) 100%
+  ), hsl(240, 2%, 13%);
+  --bg-gradient-gold: linear-gradient(
+    to right,
+    hsl(45, 100%, 72%),
+    hsl(35, 100%, 68%)
+  );
+  --bg-gradient-gold-glow: linear-gradient(
+    to bottom right,
+    hsl(45, 100%, 71%) 0%,
+    hsla(36, 100%, 69%, 0) 50%
+  );
+  --bg-gradient-gold-soft: linear-gradient(
+    135deg,
+    hsla(45, 100%, 71%, 0.22) 0%,
+    hsla(35, 100%, 68%, 0) 60%
+  ), hsl(240, 2%, 13%);
+  --border-gradient-onyx: linear-gradient(
+    to bottom right,
+    hsl(0, 0%, 26%) 0%,
+    hsla(0, 0%, 25%, 0) 55%
+  );
+
+  /* Typography */
+  --ff-base: var(--font-poppins), 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --fs-1: 24px;
+  --fs-2: 18px;
+  --fs-3: 17px;
+  --fs-4: 16px;
+  --fs-5: 15px;
+  --fs-6: 14px;
+  --fs-7: 13px;
+  --fs-8: 11px;
+
+  --fw-300: 300;
+  --fw-400: 400;
+  --fw-500: 500;
+  --fw-600: 600;
+
+  /* Radii */
+  --radius-card: 20px;
+  --radius-inner: 14px;
+  --radius-control: 12px;
+  --radius-pill: 9999px;
+  --radius-icon: 10px;
+
+  /* Shadows */
+  --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
+  --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
+  --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
+  --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.28);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --sidebar-width: 308px;
+  --content-max-width: 1200px;
+  --nav-mobile-height: 64px;
+}
+
+@media (min-width: 580px) {
+  :root {
+    --fs-1: 30px;
+    --fs-2: 22px;
+    --fs-3: 24px;
+    --fs-4: 18px;
+    --fs-6: 15px;
+    --fs-7: 14px;
+    --fs-8: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.14);
+    --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.14);
+    --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.14);
+  }
+}

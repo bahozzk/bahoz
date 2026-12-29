@@ -1,0 +1,248 @@
+.page {
+  min-height: 100dvh;
+  padding: 24px 16px 64px;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.backLink:hover {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold-border);
+}
+
+.shell {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+  .page {
+    padding: 40px 24px 80px;
+  }
+
+  .shell {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+}
+
+.toc {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-1);
+}
+
+@media (min-width: 960px) {
+  .toc {
+    position: sticky;
+    top: 28px;
+  }
+}
+
+.tocTitle {
+  font-size: var(--fs-7);
+  font-weight: var(--fw-600);
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.tocNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+@media (min-width: 960px) {
+  .tocNav {
+    display: grid;
+    gap: 8px;
+  }
+}
+
+.tocLink {
+  font-size: var(--fs-7);
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+  line-height: 1.4;
+}
+
+.tocLink:hover {
+  color: var(--accent-gold);
+}
+
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-1);
+}
+
+.narrowCard {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (min-width: 580px) {
+  .card {
+    padding: 36px;
+  }
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-tint);
+  border: 1px solid var(--accent-gold-border);
+  color: var(--accent-gold);
+  font-size: var(--fs-8);
+  font-weight: var(--fw-600);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  position: relative;
+  padding-bottom: 12px;
+  font-size: var(--fs-1);
+  font-weight: var(--fw-600);
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--bg-gradient-gold);
+}
+
+.subtitle {
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: var(--fs-6);
+  line-height: 1.7;
+}
+
+.section {
+  scroll-margin-top: 28px;
+}
+
+.section + .section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.sectionHeading {
+  font-size: var(--fs-2);
+  font-weight: var(--fw-600);
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.bodyText {
+  color: var(--text-secondary);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.75;
+}
+
+.bodyText + .bodyText {
+  margin-top: 10px;
+}
+
+.list {
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style: disc;
+  display: grid;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-weight: var(--fw-300);
+  line-height: 1.7;
+}
+
+.list strong {
+  color: var(--text-primary);
+  font-weight: var(--fw-500);
+}
+
+.inlineLink {
+  color: var(--accent-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity var(--transition-fast);
+}
+
+.inlineLink:hover {
+  opacity: 0.85;
+}
+
+.methodList {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.methodCard {
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+  padding: 20px;
+}
+
+.methodTitle {
+  font-size: var(--fs-4);
+  font-weight: var(--fw-600);
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.pathBadge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--surface-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-gold);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+}

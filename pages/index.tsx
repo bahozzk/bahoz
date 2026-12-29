@@ -1,74 +1,102 @@
-import type { NextPage } from 'next';
-import type { PageProps } from '../types';
-
-import Hero from '../components/Hero';
-import Organizations from '../components/Organizations';
-import Langs from '../components/Langs';
-
-import Footer from '../components/Footer';
-
-import { useState, useEffect } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/router';
-import DonationBanner from '../components/DonationBanner';
-import DonationModal from '../components/DonationModal';
+import { Layout } from '../components/Layout';
+import { SeoHead } from '../components/SeoHead';
+import { AboutTab } from '../components/tabs/AboutTab';
+import { ProjectsTab } from '../components/tabs/ProjectsTab';
+import { SupportTab } from '../components/tabs/SupportTab';
+import { ContactTab } from '../components/tabs/ContactTab';
+import type { PaymentReturnStatus } from '../components/donation/DonationForm';
+import { profile } from '../data/profile';
+import { useLanyard } from '../hooks/useLanyard';
+import { useLanguage } from '../lib/LanguageContext';
+import type { TabId } from '../types';
 
-const Home: NextPage = (pageProps: PageProps) => {
+const VALID_TABS: readonly TabId[] = ['about', 'projects', 'support', 'contact'];
+
+function parseHashTab(hash: string): TabId | null {
+  const cleaned = hash.replace(/^#/, '').toLowerCase();
+  return VALID_TABS.includes(cleaned as TabId) ? (cleaned as TabId) : null;
+}
+
+function parseRedirectStatus(value: string | string[] | undefined): PaymentReturnStatus {
+  if (value === 'succeeded' || value === 'failed' || value === 'canceled') {
+    return value;
+  }
+  return null;
+}
+
+export default function HomePage() {
   const router = useRouter();
-  const [isDonationModalOpen, setIsDonationModalOpen] = useState(false);
-  const [forceSuccess, setForceSuccess] = useState(false);
+  const { t } = useLanguage();
+  const { status: presence, isLoading: isLoadingPresence } = useLanyard(profile.discordId);
 
+  const [selectedTab, setSelectedTab] = useState<TabId>('about');
+  const [dismissedRedirect, setDismissedRedirect] = useState(false);
+
+  const queryRedirectStatus = router.isReady
+    ? parseRedirectStatus(router.query.redirect_status)
+    : null;
+  const paymentReturnStatus = dismissedRedirect ? null : queryRedirectStatus;
+  const activeTab: TabId = paymentReturnStatus ? 'support' : selectedTab;
+
+  // Sync tab with URL hash on initial load & browser back/forward
   useEffect(() => {
-    if (router.query.redirect_status === 'succeeded') {
-      setIsDonationModalOpen(true);
-      setForceSuccess(true);
-    }
-  }, [router.query]);
+    const syncFromHash = () => {
+      const fromHash = parseHashTab(window.location.hash);
+      if (fromHash) setSelectedTab(fromHash);
+    };
 
-  const handleCloseModal = () => {
-    setIsDonationModalOpen(false);
-    if (forceSuccess) {
-      setForceSuccess(false);
-      router.replace('/', undefined, { shallow: true });
-    }
-  };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const handleSelectTab = useCallback(
+    (tab: TabId) => {
+      setSelectedTab(tab);
+      if (queryRedirectStatus && !dismissedRedirect) {
+        setDismissedRedirect(true);
+        void router.replace(`/#${tab}`, undefined, { shallow: true });
+        return;
+      }
+      if (typeof window !== 'undefined') {
+        const nextHash = `#${tab}`;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [dismissedRedirect, queryRedirectStatus, router]
+  );
+
+  const handleResetPaymentStatus = useCallback(() => {
+    setDismissedRedirect(true);
+    setSelectedTab('support');
+    void router.replace('/#support', undefined, { shallow: true });
+  }, [router]);
 
   return (
-    <div className='relative min-h-screen w-full max-w-full overflow-x-hidden'>
-      {/* Background Image with Subtle Overlay - GPU Accelerated Fixed Layer */}
-      <div className="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 w-full h-full bg-[url('https://cdn.pixabay.com/photo/2020/12/18/16/56/laptop-5842509_960_720.jpg')] bg-no-repeat bg-cover bg-center"></div>
-        <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-black/50 via-black/40 to-black/60"></div>
-      </div>
+    <>
+      <SeoHead description={t.metaDescription} path="/" />
 
-      {/* Content */}
-      <div className='relative z-10 w-full max-w-full overflow-x-hidden flex flex-col items-center'>
-        <Hero />
-        <div id="projects" className="w-full max-w-full">
-          <Organizations />
-        </div>
-        <Langs />
-        
-        <div className="py-4 w-full max-w-full">
-          <DonationBanner 
-            isDayMode={false} 
-            onOpenModal={() => {
-              setForceSuccess(false);
-              setIsDonationModalOpen(true);
-            }} 
+      <Layout
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        presence={presence}
+        isLoadingPresence={isLoadingPresence}
+      >
+        {activeTab === 'about' && <AboutTab />}
+        {activeTab === 'projects' && <ProjectsTab />}
+        {activeTab === 'support' && (
+          <SupportTab
+            paymentReturnStatus={paymentReturnStatus}
+            onResetPaymentStatus={handleResetPaymentStatus}
           />
-        </div>
-
-        <Footer />
-      </div>
-
-      <DonationModal 
-        isOpen={isDonationModalOpen}
-        onClose={handleCloseModal}
-        isDayMode={false}
-        forceSuccess={forceSuccess}
-      />
-    </div>
+        )}
+        {activeTab === 'contact' && <ContactTab />}
+      </Layout>
+    </>
   );
-};
-
-export default Home;
+}
