@@ -1,11 +1,10 @@
-import { Gamepad2, Music, Radio, Sparkles, Tv } from 'lucide-react';
+import { Gamepad2, Music, Radio, Tv } from 'lucide-react';
 import type { LanyardActivity, LanyardData } from '../types';
 import { useLanguage } from '../lib/LanguageContext';
 import styles from '../styles/Layout.module.css';
 
 interface DiscordStatusProps {
   status: LanyardData | null;
-  isLoading: boolean;
 }
 
 function getActivityImageUrl(activity: LanyardActivity): string | null {
@@ -23,18 +22,19 @@ function getActivityImageUrl(activity: LanyardActivity): string | null {
   return null;
 }
 
-export function DiscordStatus({ status, isLoading }: DiscordStatusProps) {
-  const { t } = useLanguage();
+export function getPrimaryActivity(status: LanyardData | null): LanyardActivity | null {
+  const activities = status?.activities ?? [];
+  return activities.find((a) => a.type !== 4) ?? null;
+}
 
-  const state = status?.discord_status ?? 'offline';
-  const statusLabel =
-    state === 'online'
-      ? t.discordStatusOnline
-      : state === 'idle'
-      ? t.discordStatusIdle
-      : state === 'dnd'
-      ? t.discordStatusDnd
-      : t.discordStatusOffline;
+export function hasDiscordActivity(status: LanyardData | null): boolean {
+  if (!status) return false;
+  if (status.listening_to_spotify && status.spotify) return true;
+  return Boolean(getPrimaryActivity(status));
+}
+
+export function DiscordStatus({ status }: DiscordStatusProps) {
+  const { t } = useLanguage();
 
   // Prefer structured Spotify payload when listening
   if (status?.listening_to_spotify && status.spotify) {
@@ -59,75 +59,47 @@ export function DiscordStatus({ status, isLoading }: DiscordStatusProps) {
     );
   }
 
-  // Fallback to primary Discord activity (excluding custom status type 4 when others exist)
-  const activities = status?.activities ?? [];
-  const primaryActivity =
-    activities.find((a) => a.type !== 4) ?? activities[0] ?? null;
-
-  if (primaryActivity) {
-    const verb =
-      primaryActivity.type === 2
-        ? t.discordListeningTo
-        : primaryActivity.type === 1
-        ? t.discordStreaming
-        : primaryActivity.type === 3
-        ? t.discordWatching
-        : primaryActivity.type === 5
-        ? t.discordCompeting
-        : primaryActivity.type === 4
-        ? t.discordActiveIn
-        : t.discordPlaying;
-
-    const thumbUrl = getActivityImageUrl(primaryActivity);
-    const detail =
-      primaryActivity.type === 4
-        ? primaryActivity.state || primaryActivity.name
-        : [primaryActivity.name, primaryActivity.details].filter(Boolean).join(' — ');
-
-    return (
-      <div className={styles.presencePill} aria-live="polite">
-        <div className={styles.presenceThumb}>
-          {thumbUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={thumbUrl} alt={primaryActivity.name} className={styles.presenceImg} />
-          ) : primaryActivity.type === 2 ? (
-            <Music size={14} className={styles.presenceIconSpotify} aria-hidden="true" />
-          ) : primaryActivity.type === 1 ? (
-            <Radio size={14} className={styles.presenceIconGold} aria-hidden="true" />
-          ) : primaryActivity.type === 3 ? (
-            <Tv size={14} className={styles.presenceIconGold} aria-hidden="true" />
-          ) : primaryActivity.type === 4 ? (
-            <Sparkles size={14} className={styles.presenceIconGold} aria-hidden="true" />
-          ) : (
-            <Gamepad2 size={14} className={styles.presenceIconGold} aria-hidden="true" />
-          )}
-        </div>
-        <div className={styles.presenceText}>
-          <span className={styles.presenceLabel}>{verb}</span>
-          <span className={styles.presenceValue}>{detail}</span>
-        </div>
-      </div>
-    );
+  const primaryActivity = getPrimaryActivity(status);
+  if (!primaryActivity) {
+    return null;
   }
 
-  // Compact single-line pill when offline or idle without active game/Spotify
+  const verb =
+    primaryActivity.type === 2
+      ? t.discordListeningTo
+      : primaryActivity.type === 1
+      ? t.discordStreaming
+      : primaryActivity.type === 3
+      ? t.discordWatching
+      : primaryActivity.type === 5
+      ? t.discordCompeting
+      : t.discordPlaying;
+
+  const thumbUrl = getActivityImageUrl(primaryActivity);
+  const detail = [primaryActivity.name, primaryActivity.details]
+    .filter(Boolean)
+    .join(' — ');
+
   return (
-    <div
-      className={`${styles.presencePill} ${styles.presencePillCompact}`}
-      aria-live="polite"
-    >
-      <span
-        className={styles.presenceDotInline}
-        data-status={state}
-        aria-hidden="true"
-      />
-      <span className={styles.presenceCompactText}>
-        {isLoading
-          ? '…'
-          : state === 'offline'
-          ? t.discordOfflineLabel
-          : `Discord · ${statusLabel}`}
-      </span>
+    <div className={styles.presencePill} aria-live="polite">
+      <div className={styles.presenceThumb}>
+        {thumbUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={thumbUrl} alt={primaryActivity.name} className={styles.presenceImg} />
+        ) : primaryActivity.type === 2 ? (
+          <Music size={14} className={styles.presenceIconSpotify} aria-hidden="true" />
+        ) : primaryActivity.type === 1 ? (
+          <Radio size={14} className={styles.presenceIconGold} aria-hidden="true" />
+        ) : primaryActivity.type === 3 ? (
+          <Tv size={14} className={styles.presenceIconGold} aria-hidden="true" />
+        ) : (
+          <Gamepad2 size={14} className={styles.presenceIconGold} aria-hidden="true" />
+        )}
+      </div>
+      <div className={styles.presenceText}>
+        <span className={styles.presenceLabel}>{verb}</span>
+        <span className={styles.presenceValue}>{detail}</span>
+      </div>
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { useLanguage } from '../lib/LanguageContext';
 import { getDiscordAvatarUrl } from '../hooks/useLanyard';
 import type { LanyardData } from '../types';
 import { BrandIcon } from './icons/BrandIcons';
-import { DiscordStatus } from './DiscordStatus';
+import { DiscordStatus, hasDiscordActivity } from './DiscordStatus';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import styles from '../styles/Layout.module.css';
 
@@ -15,7 +15,7 @@ interface SidebarProps {
   isLoadingPresence: boolean;
 }
 
-export function Sidebar({ presence, isLoadingPresence }: SidebarProps) {
+export function Sidebar({ presence }: SidebarProps) {
   const { t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
@@ -24,6 +24,7 @@ export function Sidebar({ presence, isLoadingPresence }: SidebarProps) {
   const avatarSrc =
     failedAvatarUrl === resolvedAvatar ? profile.fallbackAvatar : resolvedAvatar;
   const discordState = presence?.discord_status ?? 'offline';
+  const showActivity = hasDiscordActivity(presence);
 
   return (
     <aside className={`${styles.sidebar} ${expanded ? styles.sidebarExpanded : ''}`}>
@@ -75,16 +76,20 @@ export function Sidebar({ presence, isLoadingPresence }: SidebarProps) {
         </button>
       </div>
 
-      {/* Live presence visible directly inside the expanded area on mobile and always on desktop */}
+      {/* Live activity renders only when Spotify or a Discord activity is active */}
       <div id="sidebar-details" className={styles.sidebarDetails}>
         <div className={styles.sidebarDetailsInner}>
           <div className={styles.separator} />
 
           <p className={styles.bio}>{t.heroBio}</p>
 
-          <DiscordStatus status={presence} isLoading={isLoadingPresence} />
+          <DiscordStatus status={presence} />
 
-          <div className={styles.separator} />
+          <div
+            className={`${styles.separator} ${
+              showActivity ? '' : styles.separatorDesktopOnly
+            }`}
+          />
 
           <div className={styles.contactRow}>
             <div className={styles.iconBox}>

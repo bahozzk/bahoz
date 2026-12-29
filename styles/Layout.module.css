@@ -180,6 +180,10 @@
   margin: 12px 0;
 }
 
+.separatorDesktopOnly {
+  display: none;
+}
+
 /* Hidden on stacked mobile/tablet layouts so it doesn't repeat the About intro */
 .bio {
   display: none;
@@ -187,7 +191,7 @@
   font-weight: var(--fw-300);
   color: var(--text-secondary);
   line-height: 1.65;
-  margin-bottom: 14px;
+  margin-bottom: 0;
   text-wrap: balance;
 }
 
@@ -202,25 +206,6 @@
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
   min-width: 0;
-}
-
-.presencePillCompact {
-  width: fit-content;
-  max-width: 100%;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  gap: 8px;
-  border-color: hsla(0, 0%, 100%, 0.06);
-}
-
-.presenceCompactText {
-  font-size: var(--fs-8);
-  font-weight: var(--fw-500);
-  color: var(--text-muted);
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .presenceThumb {
@@ -247,26 +232,6 @@
 
 .presenceIconGold {
   color: var(--accent-gold);
-}
-
-.presenceDotInline {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: var(--status-offline);
-}
-
-.presenceDotInline[data-status='online'] {
-  background: var(--status-online);
-}
-
-.presenceDotInline[data-status='idle'] {
-  background: var(--status-idle);
-}
-
-.presenceDotInline[data-status='dnd'] {
-  background: var(--status-dnd);
 }
 
 .presenceText {
@@ -347,19 +312,19 @@
 .sidebarFooterControls {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 12px;
 }
 
-/* Compact Language Switcher Pill */
+/* Language Switcher — full-width on mobile (globe left, options right) */
 .langSwitcher {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  width: fit-content;
-  max-width: 100%;
-  padding: 4px 5px 4px 10px;
-  border-radius: var(--radius-pill);
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 6px 5px 12px;
+  border-radius: var(--radius-control);
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
 }
@@ -372,12 +337,12 @@
 .langButtons {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .langBtn {
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  border-radius: 8px;
   font-size: 11px;
   font-weight: var(--fw-600);
   letter-spacing: 0.04em;
@@ -400,19 +365,22 @@
   color: var(--surface-canvas);
 }
 
-/* Social icons */
+/* Social icons — full-width balanced 6-column row on mobile */
 .socialList {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
+  width: 100%;
+}
+
+.socialList > li {
+  min-width: 0;
 }
 
 .socialLink {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
@@ -420,6 +388,13 @@
   align-items: center;
   justify-content: center;
   transition: color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+@media (max-width: 767px) {
+  .socialLink > svg {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .socialLink:hover {
@@ -682,8 +657,31 @@
     justify-content: space-between;
   }
 
+  .langSwitcher {
+    display: inline-flex;
+    width: fit-content;
+    gap: 6px;
+    padding: 4px 5px 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .langBtn {
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+  }
+
   .socialList {
+    display: flex;
+    align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .socialLink {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
 }
 
@@ -780,13 +778,17 @@
     visibility: visible;
   }
 
+  .separatorDesktopOnly {
+    display: block;
+  }
+
   .bio {
     display: block;
     text-align: center;
   }
 
-  .presencePillCompact {
-    margin: 0 auto;
+  .presencePill {
+    margin-top: 14px;
   }
 
   .sidebarFooterControls {
