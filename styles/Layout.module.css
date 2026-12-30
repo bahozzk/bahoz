@@ -568,19 +568,10 @@
   font-weight: var(--fw-500);
 }
 
-/* Mobile: GitHub on its own top row, two legal links balanced below */
 .footerLinks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, auto));
+  display: flex;
   justify-content: center;
-  justify-items: center;
   align-items: center;
-  gap: 8px 16px;
-  width: 100%;
-}
-
-.footerLinks > :first-child {
-  grid-column: 1 / -1;
 }
 
 .footerLink {

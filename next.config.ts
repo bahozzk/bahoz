@@ -70,6 +70,11 @@ const nextConfig: NextConfig = {
         destination: 'https://www.youtube.com/@BahozK',
         permanent: true,
       },
+      {
+        source: '/privacy-policy',
+        destination: '/pomolofi-privacy-policy',
+        permanent: false,
+      },
     ];
   },
 };

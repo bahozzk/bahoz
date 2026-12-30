@@ -16,13 +16,13 @@ const sections = [
   { id: 'contact', label: 'Contact Us' },
 ];
 
-export default function PrivacyPolicyPage() {
+export default function VoyagerPrivacyPolicyPage() {
   return (
     <>
       <SeoHead
-        title="PomoLofi Privacy Policy"
-        description="Privacy Policy for the PomoLofi Android app."
-        path="/privacy-policy"
+        title="Voyager Privacy Policy"
+        description="Privacy Policy for the Voyager Android app."
+        path="/voyager-privacy-policy"
       />
 
       <main className={styles.page}>
@@ -50,20 +50,20 @@ export default function PrivacyPolicyPage() {
 
             <article className={styles.card}>
               <header className={styles.header}>
-                <p className={styles.eyebrow}>PomoLofi</p>
+                <p className={styles.eyebrow}>Voyager</p>
                 <h1 className={styles.title}>Privacy Policy</h1>
                 <p className={styles.subtitle}>
                   Effective date: April 8, 2026. This Privacy Policy explains how
                   we collect, use, disclose, and protect information in the
-                  PomoLofi mobile application.
+                  Voyager mobile application.
                 </p>
               </header>
 
               <section id="introduction" className={styles.section}>
                 <h2 className={styles.sectionHeading}>Introduction</h2>
                 <p className={styles.bodyText}>
-                  This policy applies to the PomoLofi Android mobile application
-                  and related services. By using PomoLofi, you agree to the
+                  This policy applies to the Voyager Android mobile application
+                  and related services. By using Voyager, you agree to the
                   practices described in this policy.
                 </p>
               </section>
@@ -72,7 +72,7 @@ export default function PrivacyPolicyPage() {
                 <h2 className={styles.sectionHeading}>Data Collection</h2>
                 <p className={styles.bodyText}>
                   We collect limited account and usage information to operate and
-                  improve PomoLofi.
+                  improve Voyager.
                 </p>
                 <ul className={styles.list}>
                   <li>
@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
               <section id="ads" className={styles.section}>
                 <h2 className={styles.sectionHeading}>Ads &amp; AdMob</h2>
                 <p className={styles.bodyText}>
-                  PomoLofi uses Google AdMob, including Rewarded, Interstitial,
+                  Voyager uses Google AdMob, including Rewarded, Interstitial,
                   and Native ad formats. AdMob may use device identifiers,
                   cookies, and similar technologies to deliver and measure ads,
                   including personalized ads where legally permitted.
@@ -125,7 +125,7 @@ export default function PrivacyPolicyPage() {
               <section id="third-party-services" className={styles.section}>
                 <h2 className={styles.sectionHeading}>Third-Party Services</h2>
                 <p className={styles.bodyText}>
-                  PomoLofi uses third-party services including Google Play
+                  Voyager uses third-party services including Google Play
                   Services &amp; Billing, Google AdMob, and Firebase
                   Authentication to provide core app functionality and
                   monetization.
@@ -151,7 +151,7 @@ export default function PrivacyPolicyPage() {
               <section id="children" className={styles.section}>
                 <h2 className={styles.sectionHeading}>Children&apos;s Privacy</h2>
                 <p className={styles.bodyText}>
-                  PomoLofi is not intended for children under 13 years of age. We
+                  Voyager is not intended for children under 13 years of age. We
                   do not knowingly collect personal information from children
                   under 13. If you believe a child has provided personal data,
                   contact us and we will take appropriate steps.

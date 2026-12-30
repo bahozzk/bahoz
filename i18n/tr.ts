@@ -99,8 +99,6 @@ export const tr: TranslationSchema = {
   contactSocialsTitle: 'Sosyal hesaplarım',
 
   viewOnGithub: 'GitHub’da Görüntüle',
-  privacyPolicy: 'Gizlilik Politikası',
-  deleteAccount: 'Hesap Silme',
   layoutCredit: 'Tasarım esintisi: codewithsadee (MIT)',
   backToPortfolio: 'Portfolyoya dön',
 };

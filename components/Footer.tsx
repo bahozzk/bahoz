@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { profile } from '../data/profile';
 import { useLanguage } from '../lib/LanguageContext';
 import { GitHubIcon } from './icons/BrandIcons';
@@ -25,12 +24,6 @@ export function Footer() {
             <GitHubIcon className={styles.footerGitHubIcon} />
             <span>{t.viewOnGithub}</span>
           </a>
-          <Link href="/privacy-policy" className={styles.footerLink}>
-            {t.privacyPolicy}
-          </Link>
-          <Link href="/delete-account" className={styles.footerLink}>
-            {t.deleteAccount}
-          </Link>
         </div>
       </div>
 

@@ -99,8 +99,6 @@ export const en: TranslationSchema = {
   contactSocialsTitle: 'Find me online',
 
   viewOnGithub: 'View on GitHub',
-  privacyPolicy: 'Privacy Policy',
-  deleteAccount: 'Delete Account',
   layoutCredit: 'Layout inspired by codewithsadee (MIT)',
   backToPortfolio: 'Back to portfolio',
 };

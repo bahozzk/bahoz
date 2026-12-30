@@ -92,8 +92,6 @@ export interface TranslationSchema {
 
   // Footer
   viewOnGithub: string;
-  privacyPolicy: string;
-  deleteAccount: string;
   layoutCredit: string;
   backToPortfolio: string;
 }
