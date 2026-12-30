@@ -75,6 +75,11 @@ const nextConfig: NextConfig = {
         destination: '/pomolofi-privacy-policy',
         permanent: false,
       },
+      {
+        source: '/voyager-privacy-policy',
+        destination: '/voyager/privacy-policy',
+        permanent: false,
+      },
     ];
   },
 };
