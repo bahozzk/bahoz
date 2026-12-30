@@ -50,6 +50,7 @@ function VoyagerFooter() {
       <nav aria-label="Voyager footer" style={s.footerNav}>
         <Link href={VOYAGER_CONFIG.homePath} className={styles.inlineLink}>{VOYAGER_CONFIG.appName}</Link>
         <Link href={VOYAGER_CONFIG.privacyPath} className={styles.inlineLink}>Privacy Policy</Link>
+        <Link href="/voyager/delete-account" className={styles.inlineLink}>Data Deletion</Link>
         <a href={`mailto:${VOYAGER_CONFIG.contactEmail}`} className={styles.inlineLink}>Contact</a>
         <Link href="/" className={styles.inlineLink}>Portfolio</Link>
       </nav>
